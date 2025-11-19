@@ -133,10 +133,12 @@ void Nome::validar(string valor){
 
         //Valida se não ha dois espaços consecutivos
         if(letra_anterior == ' '){
-            if(valor.at(i) == ' '){
-                throw invalid_argument("Após um espaço o proximo caractere deve ser uma letra.");
+            if(valor.at(i) == ' ' || !isupper(valor.at(i)) ){
+                throw invalid_argument("Após um espaço o proximo caractere deve ser uma letra maiúscula.");
             }
         }
+
+        letra_anterior = valor.at(i);
     }
 }
 
