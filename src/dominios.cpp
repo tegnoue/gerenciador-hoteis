@@ -103,6 +103,51 @@ string Telefone::getValor() const{
     return valor;
 }
 
+/***************************** NOME *********************************************************/
+
+void Nome::validar(string valor){
+    int tamanho = valor.length();
+    if(tamanho < 5){
+        throw invalid_argument("O nome precisa ter mais de 5 caracteres.");
+    } else if(tamanho > 20){
+        throw invalid_argument("O nome precisa ter menos de 20 caracteres.");
+    }
+
+    //Valida se a primeira letra é maiúscula
+    if(!isupper(valor.at(0))){
+        throw invalid_argument("A primeira letra deve ser maiúscula.");
+    }
+
+    //Valida se último caractere é uma letra
+    if(!isalpha(valor.at(tamanho-1))){
+        throw invalid_argument("O último caractere precisa ser uma letra.");
+    }
+
+    char letra_anterior = valor.at(0);
+
+    //Valida se cada caractere é letra/espaço
+    for(int i = 1; i < tamanho; i++){
+        if(!isalpha(valor.at(i)) && valor.at(i) != ' '){
+            throw invalid_argument("O nome deve ser composto por letras e espaços");
+        }
+
+        //Valida se não ha dois espaços consecutivos
+        if(letra_anterior == ' '){
+            if(valor.at(i) == ' '){
+                throw invalid_argument("Após um espaço o proximo caractere deve ser uma letra.");
+            }
+        }
+    }
+}
+
+void Nome::setValor(string valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+string Nome::getValor() const{
+    return valor;
+}
 
 
 

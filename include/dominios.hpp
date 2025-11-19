@@ -38,6 +38,16 @@ class Telefone{
         string getValor() const;
 };
 
+class Nome{
+    private:
+        string valor;
+        void validar(string valor);
+    
+    public:
+        void setValor(string valor);
+        string getValor() const;
+};
+
 class Numero{
     private:
         int valor;
