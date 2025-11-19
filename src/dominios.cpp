@@ -71,9 +71,18 @@ void Telefone::validar(string valor){
     }
     for(int i = 1; i < 14; i++){
         if(!isdigit(valor.at(i))){
-            throw invalid_argument("O telefone deve ser composto por apenas numeros sem espaços");
+            throw invalid_argument("O numero de telefone deve ser composto do simbolo '+' seguido por apenas numeros sem espaços e traço");
         }
     }
+}
+
+void Telefone::setValor(string valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+string Telefone::getValor() const{
+    return valor;
 }
 
 
