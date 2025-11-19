@@ -63,6 +63,24 @@ int Numero::getValor() const{
     return valor;
 }
 
+/************************************** RAMAL ***********************************************/
+
+void Ramal::validar(int valor){
+    if(valor < 0 || valor > 50){
+        throw invalid_argument("O numero precisa estar entre 0 e 50.");
+    }
+}
+
+void Ramal::setValor(int valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+int Ramal::getValor() const{
+    return valor;
+}
+
+
 /**************************************** TELEFONE *********************************************/
 
 void Telefone::validar(string valor){
