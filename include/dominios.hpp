@@ -1,0 +1,52 @@
+#ifndef DOMINIOS_HPP
+#define DOMINIOS_HPP
+#include <stdexcept>
+#include <string>
+
+using namespace std;
+
+class Capacidade{
+    private:
+        int valor;
+        
+        void validar(int valor);
+
+    public:
+        void setValor(int valor);
+        int getValor() const;
+};
+
+
+class Codigo{
+    private:
+    string valor;
+    void validar(string valor);
+
+    public:
+    void setValor(string valor);
+    string getValor() const;
+};
+
+
+class Telefone{
+    private:
+        string valor;
+        void validar(string valor);
+    
+    public:
+        void setValor(string valor);
+        string getValor() const;
+};
+
+class Numero{
+    private:
+        int valor;
+        void validar(int valor);
+    
+    public:
+        void setValor(int valor);
+        int getValor() const;
+};
+
+
+#endif
