@@ -4,6 +4,12 @@
 
 using namespace std;
 
+bool isespecial(char caractere){
+    if(caractere == '!' || caractere ==  '"' || caractere ==  '#' ||  caractere == '$' ||  caractere ==   '%' ||  caractere ==  '&' ||  caractere ==  '?'){
+    return true;
+    } else return false;
+}
+
 /*********************************** CAPACIDADE ***********************************************/
 
 void Capacidade::validar(int valor){
@@ -152,4 +158,52 @@ string Nome::getValor() const{
 }
 
 
+/**************************************** SENHA *********************************************/
 
+void Senha::validar(string valor){
+    if(valor.length() != 5){
+        throw invalid_argument("A senha deve conter 5 caracteres.");
+    }
+    
+
+    int count_upper = 0, count_lower = 0, count_digitos = 0, count_especial = 0;
+
+    char primeiro_caractere = valor.at(0);
+        if(islower(primeiro_caractere)){
+            count_lower++;
+        } else if(isupper(primeiro_caractere)){
+            count_upper++;
+        } else if(isdigit(primeiro_caractere)){
+            count_digitos++;
+        } else if(isespecial(primeiro_caractere)){
+            count_especial++;
+        }
+    
+    for(int i = 1; i < valor.length(); i++){
+        char caractere = valor.at(i);
+       if(isdigit(caractere)){
+            if(isdigit(valor.at(i-1))){
+                throw invalid_argument("Não digite dois numeros consecutivos.");
+            }
+        }  else if(isalpha(caractere)){
+            if(isupper(caractere)){ count_upper++;
+            } else count_lower++; 
+            if(isalpha(valor.at(i-1))){
+                throw invalid_argument("Não digite duas letras consecutivas.");
+            }
+        } else if(isespecial(caractere)) count_especial++;
+        
+    }
+    if(count_digitos < 1 || count_especial < 1 || count_lower < 1 || count_upper < 1){
+        throw invalid_argument("A senha precisa conter pelo menos um número, uma letra minúscula, uma letra maiúscula e um caractere especial.");
+   }
+}
+
+void Senha::setValor(string valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+string Senha::getValor() const{
+    return valor;
+}
