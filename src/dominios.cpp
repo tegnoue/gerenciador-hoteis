@@ -351,3 +351,25 @@ void Endereco::setValor(string valor){
 string Endereco::getValor() const{
     return valor;
 }
+
+/************************************ DINHEIRO *************************************************/
+
+
+void Dinheiro::validar(int valor){
+    // Regra do PDF: 0,01 a 1.000.000,00
+    // Em centavos (int): 1 a 100.000.000
+    
+    // Se for menor que 1 centavo OU maior que 100 milhões de centavos
+    if(valor < 1 || valor > 100000000){ 
+        throw invalid_argument("O valor deve estar entre 1 e 100.000.000 centavos (R$ 0,01 a R$ 1.000.000,00)");
+    }
+}
+
+void Dinheiro::setValor(int valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+int Dinheiro::getValor() const{
+    return valor;
+}

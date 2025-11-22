@@ -88,6 +88,16 @@ class Numero{
         int getValor() const;
 };
 
+class Dinheiro{
+    private:
+        int valor;
+        void validar(int valor);
+    
+    public:
+        void setValor(int valor);
+        int getValor() const;
+};
+
 class Ramal{
     private:
         int valor;
