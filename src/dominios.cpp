@@ -207,3 +207,147 @@ void Senha::setValor(string valor){
 string Senha::getValor() const{
     return valor;
 }
+
+
+/**************************************** EMAIL *********************************************/
+
+void Email::validar(string valor){
+    //Valida tamahnho da string
+    if(valor.length() > (255+65)){
+        throw invalid_argument("o email é muito longo.");
+    }
+
+    //Separa parte local do domínio
+    int posicao_arroba = valor.find('@');
+
+    if(posicao_arroba <= 0){
+        throw invalid_argument("Insira um email válido : parte-local@dominio");
+    }
+
+    string parte_local = valor.substr(0, posicao_arroba);
+    string dominio =  valor.substr((posicao_arroba + 1));
+
+
+    //Valida parte local
+    if(parte_local.length() > 64){
+        throw invalid_argument("A parte local do email deve ter no máximo 64 caracteres.");
+    }
+
+    char primeira_letra_parte_local = parte_local.at(0);
+    if(!islower(primeira_letra_parte_local) && !isdigit(primeira_letra_parte_local)){
+        throw invalid_argument("Insira um endereço de email invalido, o primeiro caractere deve ser letra minuscula ou digito.");
+    }
+
+    char ultima_letra_parte_local = parte_local.at(parte_local.length()-1);
+
+    if(!islower(ultima_letra_parte_local) && !isdigit(ultima_letra_parte_local)){
+        throw invalid_argument("Insira um endereço de email invalido, o ultimo caractere deve ser letra minuscula ou digito.");
+    }
+
+    for(int i = 1; i < parte_local.length(); i++){
+        if(!islower(parte_local.at(i)) && (parte_local.at(i) !=  '-') && (parte_local.at(i) != '.') && !isdigit(parte_local.at(i))){
+            throw invalid_argument("O email deve ser composto apenas por letras minusculas, dígitos, hifens e pontos");            
+        } else if((parte_local.at(i) ==  '-')){
+            if(primeira_letra_parte_local == '-' || primeira_letra_parte_local == '.') throw invalid_argument("O email não pode conter dois hífens/pontos consecutivos .");
+        } else if((parte_local.at(i) == '.')){
+            if(primeira_letra_parte_local == '.' || primeira_letra_parte_local == '-') throw invalid_argument("O email não pode conter dois hifens/pontos consecutivos");
+        }
+        primeira_letra_parte_local = parte_local.at(i);
+    }
+
+    //Valida dominio
+    if(dominio.length() > 255){
+        throw invalid_argument("O dominio do email deve ter no máximo 255 caracteres.");
+    }
+
+    char primeira_letra_dominio = dominio.at(0);
+    if(!islower(primeira_letra_dominio) && !isdigit(primeira_letra_dominio)){
+        throw invalid_argument("Insira um endereço de email invalido, o primeiro caractere deve ser letra minuscula ou digito.");
+    }
+
+    char ultima_letra_dominio = dominio.at(dominio.length()-1);
+    if(!islower(ultima_letra_dominio) && !isdigit(ultima_letra_dominio)){
+        throw invalid_argument("Insira um endereço de email invalido, o ultimo caractere deve ser letra minuscula ou digito.");
+    }
+
+    int count_partes = 0;
+
+    for(int i = 1; i < dominio.length(); i++){
+        if(!islower(dominio.at(i)) && (dominio.at(i) !=  '-') && (dominio.at(i) != '.') && !isdigit(dominio.at(i))){
+            throw invalid_argument("O email deve ser composto apenas por letras minusculas, dígitos, hifens e pontos");            
+        } else if((dominio.at(i) ==  '-')){
+            if(primeira_letra_dominio == '-' || primeira_letra_dominio == '.') throw invalid_argument("O email não pode conter dois pontos/hífens consecutivos.");
+        } else if((dominio.at(i) == '.')){
+            count_partes++;
+            if(primeira_letra_dominio == '.' || primeira_letra_dominio == '-') throw invalid_argument("O email não pode conter dois pontos/hifens consecutivos");
+        }
+        primeira_letra_dominio = dominio.at(i);
+    }
+}
+
+void Email::setValor(string valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+string Email::getValor() const{
+    return valor;
+}
+
+/*******************************************  ENDERECO  ***********************************************************/
+
+void Endereco::validar(string valor){
+    // Valida tamanho (5 a 30 caracteres)
+    if(valor.length() < 5 || valor.length() > 30){
+        throw invalid_argument("O endereco deve ter entre 5 e 30 caracteres.");
+    }
+
+    // Valida restrições de início e fim
+    // Regra: primeiro e último caracter não pode ser virgula, ponto ou espaço em branco
+    char primeiro = valor.at(0);
+    char ultimo = valor.at(valor.length() - 1);
+
+    if(primeiro == '.' || primeiro == ',' || primeiro == ' ' ||
+       ultimo == '.' || ultimo == ',' || ultimo == ' '){
+        throw invalid_argument("O endereco nao pode iniciar ou terminar com ponto, virgula ou espaco.");
+    }
+
+    // Percorre a string validando caracteres e sequencias
+    for(int i = 0; i < valor.length(); i++){
+        char c = valor.at(i);
+
+        // Valida caracteres permitidos: letra, digito, virgula, ponto ou espaco
+        if(!isalnum(c) && c != '.' && c != ',' && c != ' '){
+            throw invalid_argument("O endereco contem caractere invalido.");
+        }
+
+        // Verifica regras de sequencia (se não for o último caractere)
+        if(i < valor.length() - 1){
+            char proximo = valor.at(i + 1);
+
+            // Regra: vírgula não pode ser seguida por vírgula ou ponto
+            if(c == ',' && (proximo == ',' || proximo == '.')){
+                throw invalid_argument("Virgula nao pode ser seguida por virgula ou ponto.");
+            }
+
+            // Regra: ponto não pode ser seguido por vírgula ou ponto
+            if(c == '.' && (proximo == ',' || proximo == '.')){
+                throw invalid_argument("Ponto nao pode ser seguido por virgula ou ponto.");
+            }
+
+            // Regra: espaço em branco é seguido por letra ou dígito
+            if(c == ' ' && !isalnum(proximo)){
+                throw invalid_argument("Espaco deve ser seguido por letra ou digito.");
+            }
+        }
+    }
+}
+
+void Endereco::setValor(string valor){
+    validar(valor);
+    this->valor = valor;
+}
+
+string Endereco::getValor() const{
+    return valor;
+}

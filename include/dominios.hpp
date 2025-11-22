@@ -58,6 +58,26 @@ class Senha{
         string getValor() const;
 };
 
+class Email{
+    private:
+        string valor;
+        void validar(string valor);
+    
+    public:
+        void setValor(string valor);
+        string getValor() const;
+};
+
+class Endereco{
+    private:
+        string valor;
+        void validar(string valor);
+    
+    public:
+        void setValor(string valor);
+        string getValor() const;
+};
+
 class Numero{
     private:
         int valor;
