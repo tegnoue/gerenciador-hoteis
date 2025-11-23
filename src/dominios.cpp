@@ -1,6 +1,7 @@
 #include <cctype>
 
 #include "../include/dominios.hpp"
+#include "../include/entidades.hpp"
 
 using namespace std;
 
@@ -356,10 +357,8 @@ string Endereco::getValor() const{
 
 
 void Dinheiro::validar(int valor){
-    // Regra do PDF: 0,01 a 1.000.000,00
+
     // Em centavos (int): 1 a 100.000.000
-    
-    // Se for menor que 1 centavo OU maior que 100 milhões de centavos
     if(valor < 1 || valor > 100000000){ 
         throw invalid_argument("O valor deve estar entre 1 e 100.000.000 centavos (R$ 0,01 a R$ 1.000.000,00)");
     }
@@ -371,5 +370,171 @@ void Dinheiro::setValor(int valor){
 }
 
 int Dinheiro::getValor() const{
+    return valor;
+}
+
+
+#include "../include/entidades.hpp"
+
+/********************************************************* PESSOA ********************************************************/
+
+void Pessoa::setNome(const Nome& nome){
+    this->nome = nome;
+}
+
+void Pessoa::setEmail(const Email& email){
+    this->email = email;
+}
+
+Nome Pessoa::getNome() const{
+    return nome;
+}
+
+Email Pessoa::getEmail() const{
+    return email;
+}
+
+/********************************************************* HOSPEDE *******************************************************/
+
+void Hospede::setEndereco(const Endereco& endereco){
+    this->endereco = endereco;
+}
+
+//void Hospede::setCartao(const Cartao& cartao){
+//    this->cartao = cartao;
+//}
+
+Endereco Hospede::getEndereco() const{
+    return endereco;
+}
+
+//Cartao Hospede::getCartao() const{
+//    return cartao;
+//}
+
+/********************************************************* GERENTE *******************************************************/
+
+void Gerente::setRamal(const Ramal& ramal){
+    this->ramal = ramal;
+}
+
+void Gerente::setSenha(const Senha& senha){
+    this->senha = senha;
+}
+
+Ramal Gerente::getRamal() const{
+    return ramal;
+}
+
+Senha Gerente::getSenha() const{
+    return senha;
+}
+
+/********************************************************* HOTEL *********************************************************/
+
+void Hotel::setCodigo(const Codigo& codigo){
+    this->codigo = codigo;
+}
+
+void Hotel::setNome(const Nome& nome){
+    this->nome = nome;
+}
+
+void Hotel::setEndereco(const Endereco& endereco){
+    this->endereco = endereco;
+}
+
+void Hotel::setTelefone(const Telefone& telefone){
+    this->telefone = telefone;
+}
+
+Codigo Hotel::getCodigo() const{
+    return codigo;
+}
+
+Nome Hotel::getNome() const{
+    return nome;
+}
+
+Endereco Hotel::getEndereco() const{
+    return endereco;
+}
+
+Telefone Hotel::getTelefone() const{
+    return telefone;
+}
+
+/********************************************************* QUARTO ********************************************************/
+
+void Quarto::setNumero(const Numero& numero){
+    this->numero = numero;
+}
+
+void Quarto::setCapacidade(const Capacidade& capacidade){
+    this->capacidade = capacidade;
+}
+
+void Quarto::setDiaria(const Dinheiro& diaria){
+    this->diaria = diaria;
+}
+
+void Quarto::setRamal(const Ramal& ramal){
+    this->ramal = ramal;
+}
+
+Numero Quarto::getNumero() const{
+    return numero;
+}
+
+Capacidade Quarto::getCapacidade() const{
+    return capacidade;
+}
+
+Dinheiro Quarto::getDiaria() const{
+    return diaria;
+}
+
+Ramal Quarto::getRamal() const{
+    return ramal;
+}
+
+/********************************************************* RESERVA *******************************************************/
+
+void Reserva::setCodigo(const Codigo& codigo){
+    this->codigo = codigo;
+}
+
+/*
+
+void Reserva::setChegada(const Data& chegada){
+    this->chegada = chegada;
+}
+
+void Reserva::setPartida(const Data& partida){
+    this->partida = partida;
+}
+*/
+
+void Reserva::setValor(const Dinheiro& valor){
+    this->valor = valor;
+}
+
+Codigo Reserva::getCodigo() const{
+    return codigo;
+}
+
+/*
+Data Reserva::getChegada() const{
+    return chegada;
+}
+
+
+Data Reserva::getPartida() const{
+    return partida;
+}
+
+*/
+
+Dinheiro Reserva::getValor() const{
     return valor;
 }
