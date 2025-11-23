@@ -373,8 +373,94 @@ int Dinheiro::getValor() const{
     return valor;
 }
 
+#include <vector> // Necessário para a Data
 
-#include "../include/entidades.hpp"
+// ... (Outras implementações de domínios)
+
+/************************************** DATA *************************************************/
+
+// Funções auxiliares para Data (pode deixar aqui no cpp)
+int converterMes(string mes) {
+    vector<string> meses = {"JAN", "FEV", "MAR", "ABR", "MAI", "JUN", 
+                            "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"};
+    for(int i = 0; i < 12; i++) {
+        if(mes == meses[i]) return i + 1;
+    }
+    return 0;
+}
+
+bool isBissexto(int ano) {
+    return (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+}
+
+void Data::validar(string valor) {
+    if (valor.length() != 11) throw invalid_argument("Data invalida: Formato deve ser DD-MMM-AAAA.");
+    if (valor[2] != '-' || valor[6] != '-') throw invalid_argument("Data invalida: Faltam hifens.");
+
+    string sDia = valor.substr(0, 2);
+    string sMes = valor.substr(3, 3);
+    string sAno = valor.substr(7, 4);
+
+    int dia, ano;
+    try {
+        dia = stoi(sDia);
+        ano = stoi(sAno);
+    } catch (...) { throw invalid_argument("Dia ou Ano nao numericos."); }
+
+    if (ano < 2000 || ano > 2999) throw invalid_argument("Ano deve ser entre 2000 e 2999.");
+    
+    int mesNum = converterMes(sMes);
+    if (mesNum == 0) throw invalid_argument("Mes invalido (Use JAN, FEV, etc).");
+
+    int diasNoMes[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (mesNum == 2 && isBissexto(ano)) diasNoMes[2] = 29;
+
+    if (dia < 1 || dia > diasNoMes[mesNum]) throw invalid_argument("Dia invalido para o mes.");
+}
+
+void Data::setValor(string valor) {
+    validar(valor);
+    this->valor = valor;
+}
+
+string Data::getValor() const {
+    return valor;
+}
+
+/************************************** CARTAO ***********************************************/
+
+void Cartao::validar(string valor) {
+    if (valor.length() != 16) throw invalid_argument("Cartao deve ter 16 digitos.");
+    
+    for(char c : valor) {
+        if(!isdigit(c)) throw invalid_argument("Cartao deve conter apenas numeros.");
+    }
+
+    // Algoritmo de Luhn
+    int soma = 0;
+    bool dobrar = false; 
+    for (int i = valor.length() - 1; i >= 0; i--) {
+        int digito = valor[i] - '0';
+        if (dobrar) {
+            digito *= 2;
+            if (digito > 9) digito -= 9;
+        }
+        soma += digito;
+        dobrar = !dobrar;
+    }
+
+    if (soma % 10 != 0) throw invalid_argument("Cartao invalido (Digito verificador incorreto).");
+}
+
+void Cartao::setValor(string valor) {
+    validar(valor);
+    this->valor = valor;
+}
+
+string Cartao::getValor() const {
+    return valor;
+}
+
 
 /********************************************************* PESSOA ********************************************************/
 
@@ -400,17 +486,17 @@ void Hospede::setEndereco(const Endereco& endereco){
     this->endereco = endereco;
 }
 
-//void Hospede::setCartao(const Cartao& cartao){
-//    this->cartao = cartao;
-//}
+void Hospede::setCartao(const Cartao& cartao){
+    this->cartao = cartao;
+}
 
 Endereco Hospede::getEndereco() const{
     return endereco;
 }
 
-//Cartao Hospede::getCartao() const{
-//    return cartao;
-//}
+Cartao Hospede::getCartao() const{
+    return cartao;
+    }
 
 /********************************************************* GERENTE *******************************************************/
 
@@ -504,7 +590,6 @@ void Reserva::setCodigo(const Codigo& codigo){
     this->codigo = codigo;
 }
 
-/*
 
 void Reserva::setChegada(const Data& chegada){
     this->chegada = chegada;
@@ -513,7 +598,7 @@ void Reserva::setChegada(const Data& chegada){
 void Reserva::setPartida(const Data& partida){
     this->partida = partida;
 }
-*/
+
 
 void Reserva::setValor(const Dinheiro& valor){
     this->valor = valor;
@@ -523,7 +608,7 @@ Codigo Reserva::getCodigo() const{
     return codigo;
 }
 
-/*
+
 Data Reserva::getChegada() const{
     return chegada;
 }
@@ -533,7 +618,7 @@ Data Reserva::getPartida() const{
     return partida;
 }
 
-*/
+
 
 Dinheiro Reserva::getValor() const{
     return valor;

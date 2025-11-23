@@ -31,16 +31,16 @@ public:
 class Hospede : public Pessoa {
 private:
     Endereco endereco;
-//    Cartao cartao;
+    Cartao cartao;
 
 public:
     // Métodos Setters
     void setEndereco(const Endereco& endereco);
-//    void setCartao(const Cartao& cartao);
+    void setCartao(const Cartao& cartao);
 
     // Métodos Getters
     Endereco getEndereco() const;
-//    Cartao getCartao() const;
+    Cartao getCartao() const;
 };
 
 // ========================================================================
@@ -119,22 +119,22 @@ public:
 class Reserva {
 private:
     Codigo codigo;
-//    Data chegada;
-//    Data partida;
+    Data chegada;
+    Data partida;
     Dinheiro valor; 
 
 public:
     // Métodos Setters
     void setCodigo(const Codigo& codigo);
-//    void setChegada(const Data& chegada);
-//    void setPartida(const Data& partida);
+    void setChegada(const Data& chegada);
+    void setPartida(const Data& partida);
     void setValor(const Dinheiro& valor);
 
     // Métodos Getters
     Codigo getCodigo() const;
-//    Data getChegada() const;
-//    Data getPartida() const;
+    Data getChegada() const;
+    Data getPartida() const;
     Dinheiro getValor() const;
 };
 
-#endif // ENTIDADES_HPP
+#endif

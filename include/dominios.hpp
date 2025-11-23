@@ -108,4 +108,21 @@ class Ramal{
         int getValor() const;
 };
 
+class Data {
+private:
+    string valor;
+    void validar(string valor);
+public:
+    void setValor(string valor);
+    string getValor() const;
+};
+
+class Cartao {
+private:
+    string valor;
+    void validar(string valor);
+public:
+    void setValor(string valor);
+    string getValor() const;
+};
 #endif
